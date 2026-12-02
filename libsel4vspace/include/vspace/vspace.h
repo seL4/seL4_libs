@@ -294,9 +294,7 @@ typedef int (*vspace_deferred_rights_map_pages_at_vaddr_fn)(vspace_t *vspace, se
 /**
  * Map in existing page capabilities, using contiguous virtual memory at the specified vaddr.
  * Mapping is performed with the rights given by the caller since we don't have a reservation.
- * NOTE: be careful. we don't check that the memory is reserved here
- *
- * This will FAIL if the virtual address is already mapped in.
+ * NOTE: Be careful, we don't check that the memory is reserved here.
  *`
  * @param vspace the virtual memory allocator used.
  * @param seL4_CPtr caps array of caps to map in
@@ -709,8 +707,8 @@ static inline int vspace_map_pages_at_vaddr_no_res(vspace_t *vspace, seL4_CPtr c
         return -1;
     }
 
-    return vspace->map_pages_at_vaddr_no_res(vspace, caps, cookies, vaddr, num_pages, size_bits,
-                                             rights, cacheable);
+    return vspace->map_pages_at_vaddr_no_res(vspace, caps, cookies, vaddr, num_pages,
+                                             size_bits, rights, cacheable);
 }
 
 static inline void vspace_unmap_pages(vspace_t *vspace, void *vaddr, size_t num_pages, size_t size_bits, vka_t *vka)

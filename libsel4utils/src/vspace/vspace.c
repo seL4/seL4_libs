@@ -395,8 +395,8 @@ int sel4utils_map_pages_at_vaddr_no_res(vspace_t *vspace, seL4_CPtr caps[], uint
         return -1;
     }
 
-    return map_pages_at_vaddr(vspace, caps, cookies, vaddr, num_pages, size_bits, rights,
-                              cacheable);
+    return map_pages_at_vaddr(vspace, caps, cookies, vaddr, num_pages, size_bits,
+                              rights, cacheable);
 }
 
 void *sel4utils_map_pages(vspace_t *vspace, seL4_CPtr caps[], uintptr_t cookies[],

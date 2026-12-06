@@ -185,6 +185,11 @@ static UNUSED void sel4bench_reset_counters(void);
 static inline int sel4bench_get_num_counter_chunks(seL4_Word n_counters,
                                                    seL4_Word n_events)
 {
+    // Even if no counters are available, we still need one benchmark
+    // loop so that cycles can be measured.
+    if (n_counters == 0) {
+        return 1;
+    }
     return DIV_ROUND_UP(n_events, n_counters);
 }
 
